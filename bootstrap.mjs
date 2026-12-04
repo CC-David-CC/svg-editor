@@ -8,6 +8,7 @@ function fitCompactDrawing() {
 }
 window.codiFitCompactDrawing=fitCompactDrawing;
 editor.init().then(() => {
+  document.getElementById('tool_editor_homepage')?.remove();
   editor.svgCanvas.getSvgRoot().style.touchAction='none';
   // SVG-Edit registers both touchend and click on these grouped tools. A
   // finger tap should select the shown tool once, then open alternatives on a second tap.
