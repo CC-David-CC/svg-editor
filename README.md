@@ -1,9 +1,14 @@
 # SVG-edit
 
 SVG-edit runs in a separate desktop window. Use the **SVG-Edit** menu to open
-from My files, try the example, save, or save as a different path. Use Files to
-upload an SVG from a computer. Saves go to My files. Existing files require confirmation, and conflicting
-versions are reported rather than silently replaced. If the embedded editor
+from Files, try the example, save, or save as a different path. Use Files to
+upload an SVG from a computer. **Save as…** and **Export image or PDF…**
+accept a filename beside your current drawing or a full path such as
+`/Pictures/Signal.svg`. The window title shows the drawing name.
+
+Signed-in users save to My files. Guests save to temporary files in this tab.
+Download the SVG and any exports from Files before leaving. Existing files
+require confirmation, and conflicting versions are reported rather than silently replaced. If the embedded editor
 menu is unavailable, file controls appear above the editor as a fallback.
 
 Anon saves to the temporary workspace in this browser. Signed-in files sync to the account. Double-click a saved file in Files to continue editing it.
@@ -167,3 +172,13 @@ registered-account desktop and emulated-phone tests covered a simulated edit
 while choosing, an existing-file cancellation and replacement, source
 preservation, server sync and fresh-session reopening. Physical touch is not
 verified.
+
+## Guest browser checks
+
+At 1366 × 810, Chromium passed the guest workflow with both SwiftShader
+software rendering and NVIDIA RTX PRO 6000 Blackwell. The test drew a
+rectangle, corrected a wrong extension, saved SVG, exported PNG, tiled
+the editor with Files, downloaded both files, reopened the SVG, and
+checked that a fresh guest tab could not see it. This workflow worked
+without a dedicated GPU. These checks do not establish device-wide
+compatibility, signed-in sync, physical touch or PDF export.
